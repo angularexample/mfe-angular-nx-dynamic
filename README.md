@@ -169,7 +169,7 @@ Commit and push the changes.
 Use the Nx Angular Generator in `@nx/angular` to create the Angular host app and two remotes with this command:
 
 ```
-nx g @nx/angular:host apps/host --remotes=remote1,remote2 --style=scss --e2eTestRunner=playwright --unitTestRunner=jest
+nx g @nx/angular:host apps/host --dynamic --remotes=remote1,remote2 --style=scss --e2eTestRunner=playwright --unitTestRunner=jest
 ```
 
 See the Nx documentation for more information on the [Angular Host App Generator Options](https://nx.dev/technologies/angular/api/generators/host#options)
