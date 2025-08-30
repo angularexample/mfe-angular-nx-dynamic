@@ -1,7 +1,7 @@
 # mfe-angular-nx-dynamic
 
 MFE Example App in Angular with Static Remotes, using Nx.
-The purpose is to compare s Static MFE to a Dynamic MFE.
+The purpose is to compare a Static MFE to a Dynamic MFE.
 
 All code is provided in the GitHub repo:
 
@@ -9,7 +9,7 @@ https://github.com/angularexample/mfe-angular-nx-dynamic
 
 It includes step-by-step instructions for creating the project.
 
-## Compare This Code to the Dynamic MFE Code
+## Compare The Static MFE to the Dynamic MFE Code
 
 The Static MFE code is in the `mfe-angular-react-nx-static` repo:
 
@@ -25,7 +25,16 @@ You can use your IDE to compare the two projects. Do a diff or compare of the `a
 
 ## Static vs Dynamic MFE
 
-### Static MFE
+The static project and the dynamic project were created using the same Nx generator steps, 
+but with one single different option.
+
+The dynamic project was created using the `--dynamic` option.
+
+The static project was created without the `--dynamic` option.
+
+This makes it easier to compare the two projects.
+
+### What is a Static MFE?
 
 The Static MFE is the simplest form of MFE.
 
@@ -35,7 +44,7 @@ The remote application name and URL are hardcoded in the host application.
 
 If you change the remote application name or URL, or add a new remote, you will need to edit, rebuild, and redeploy the host application.
 
-### Dynamic MFE
+### What is a Dynamic MFE?
 
 The Dynamic MFE is a more complex form of MFE.
 
@@ -161,6 +170,53 @@ You need the Nx package for Angular.
 ```
 nx add @nx/angular
 ```
+
+### Fix the Nx Package Bugs
+
+At this time, there are two bugs in the Nx packages.
+You will need to change a few things in the `package.json` file to fix them.
+
+These bugs should be fixed in the next release of Nx.
+So you should first try to run the NPM Install and Nx Build commands before making these changes.
+
+#### Fix the NPM Install Error Bug
+
+If you get an error when you run `npm install` in the terminal window,
+you will need to change the `package.json` file, to lower the version of **jest**.
+
+Here is the Nx Issue:
+
+https://github.com/nrwl/nx/issues/32530
+
+In the `package.json` file, change the following lines to this:
+
+```
+"@types/jest": "^29.5.0",
+
+"jest": "^29.5.0",
+"jest-environment-jsdom": "^29.5.0",
+"jest-preset-angular": "~14.6.1",
+"jest-util": "^29.5.0",
+```
+
+#### Fix the Nx Build Error Bug
+
+If you get an error when you try to build or serve the project,
+you will need to change the `package.json` file, to add a package.
+
+Here is the Nx Issue:
+
+https://github.com/nrwl/nx/issues/32542
+
+Add this line to the `package.json` file, under the `devDependencies` section::
+
+```
+"@rspack/core": "1.4.11",
+```
+
+Delete the `node_modules` directory and the `package-lock.json` file.
+
+Run `npm install` again.
 
 Commit and push the changes.
 
